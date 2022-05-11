@@ -13,16 +13,17 @@ For building and running the application you need:
 
 - [JDK 11](https://openjdk.java.net/projects/jdk/11/)
 - [Maven 3](https://maven.apache.org)
+- [Docker](https://www.docker.com/)
 
 ## Running the application locally
 
-There are several ways to run a Spring Boot application on your local machine. One way is to execute the `main` method in the `Main` class from your IDE.
-
-Alternatively you can use the [Spring Boot Maven plugin](https://docs.spring.io/spring-boot/docs/current/reference/html/build-tool-plugins-maven-plugin.html) like so:
-
+You can run this application by
+- Downloading [Docker files](https://github.com/HappyMary16/uwithme-docker-files)
+- Starting them with
 ```shell
-mvn spring-boot:run
+docker-compose up
 ```
+- Starting the project as a Spring Boot application
 
 ## Copyright
 

@@ -104,12 +104,12 @@ public class TelegramBot extends TelegramLongPollingBot {
     }
 
     public void onLoginComplete(Long chatId, WebAppData webAppData) {
-        var token = authUtility.getToken(webAppData.getData());
+        var userInfo = authUtility.getUserInfo(webAppData.getData());
 
         var botUser = botUserRepository.findById(chatId).orElseThrow();
 
         try {
-            var educationAppUser = studentsClient.getUser(token.getUserId());
+            var educationAppUser = studentsClient.getUser(userInfo.getSub());
             Objects.requireNonNull(educationAppUser);
             Objects.requireNonNull(educationAppUser.getStudyGroupId());
 
@@ -119,10 +119,12 @@ public class TelegramBot extends TelegramLongPollingBot {
             deleteLoginMessages(chatId);
             sendMessageWithText(chatId, WELCOME_MESSAGE + " " + educationAppUser.getFirstName());
             sendMenu(chatId);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
             deleteLoginMessages(chatId);
             sendMessageWithText(chatId, FAIL_MESSAGE);
             sendWelcome(chatId);
+
+            log.warn("Can't login:", e);
         }
     }
 

@@ -2,13 +2,14 @@ package education.uwithme.bot.util;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.keycloak.OAuth2Constants.AUTHORIZATION_CODE;
+import static org.springframework.cloud.openfeign.security.OAuth2FeignRequestInterceptor.BEARER;
 
 import java.net.URLEncoder;
 import java.util.StringJoiner;
 
 import education.uwithme.bot.client.KeycloakClient;
 import education.uwithme.bot.dto.keycloak.AuthTokenRequest;
-import education.uwithme.bot.dto.keycloak.TokenResponse;
+import education.uwithme.bot.dto.keycloak.UserInfoResponse;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -55,12 +56,16 @@ public class AuthUtility {
         model.addAttribute(TOKEN, accessToken);
     }
 
-    public TokenResponse getToken(String code) {
-        return keycloakClient.getToken(new AuthTokenRequest(code,
-                                                                 constructRedirectUri(),
-                                                                 client,
-                                                                 AUTHORIZATION_CODE,
-                                                                 secret));
+    public UserInfoResponse getUserInfo(String code) {
+        var request = new AuthTokenRequest(code, constructRedirectUri(),
+                                           AUTHORIZATION_CODE, client, secret);
+
+        var accessToken = keycloakClient.getToken(request)
+                                        .getAccess_token();
+
+        var headerValue = String.format("%s %s", BEARER, accessToken);
+
+        return keycloakClient.getUserInfo(headerValue);
     }
 
     private String constructRedirectUri() {

@@ -10,6 +10,4 @@ import lombok.NoArgsConstructor;
 public class TokenResponse {
 
     private String access_token;
-    private String refresh_token;
-    private String userId;
 }

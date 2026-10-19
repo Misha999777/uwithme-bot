@@ -1,9 +1,2 @@
-*.log
-hs_err_pid*
-.idea/
-*.iml
-/target
-/saved
-/log
-!maven-wrapper.jar
-/bots
+/log/
+/target/

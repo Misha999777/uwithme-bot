@@ -13,21 +13,22 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <maven.compiler.proc>full</maven.compiler.proc>
 
-        <lombok.version>1.18.30</lombok.version>
+        <lombok.version>1.18.48</lombok.version>
         <uwithme.version>1.0.5</uwithme.version>
         <telegrambots.version>6.9.7.1</telegrambots.version>
-        <postgresql.version>42.7.2</postgresql.version>
-        <keycloak.version>24.0.1</keycloak.version>
+        <postgresql.version>42.7.14</postgresql.version>
+        <keycloak.version>26.0.12</keycloak.version>
         <feign-form.version>3.8.0</feign-form.version>
     </properties>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.3</version>
+        <version>4.1.2</version>
     </parent>
 
     <repositories>
@@ -42,7 +43,7 @@
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
-                <version>2023.0.0</version>
+                <version>2025.1.4</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

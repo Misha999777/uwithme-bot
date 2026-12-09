@@ -22,7 +22,6 @@
         <telegrambots.version>6.9.7.1</telegrambots.version>
         <postgresql.version>42.7.14</postgresql.version>
         <keycloak.version>26.0.12</keycloak.version>
-        <feign-form.version>3.8.0</feign-form.version>
     </properties>
 
     <parent>
@@ -97,11 +96,6 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-openfeign</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>io.github.openfeign.form</groupId>
-            <artifactId>feign-form</artifactId>
-            <version>${feign-form.version}</version>
         </dependency>
     </dependencies>
 

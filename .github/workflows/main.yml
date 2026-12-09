@@ -1,4 +1,4 @@
-name: Main
+name: Publish image
 
 on:
   push:
@@ -7,33 +7,29 @@ on:
 permissions:
   packages: write
 
-env:
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
 jobs:
   build-image:
     runs-on: ubuntu-latest
-    if: "!contains(github.event.head_commit.message, '[skip ci]')"
     steps:
-      - uses: actions/checkout@v2
+      - name: Checkout repository
+        uses: actions/checkout@v7
       - name: Set up JDK 25
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 25
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v4.5
-        with:
-          maven-version: 3.8.2
-      - name: Configure Maven
-        uses: s4u/maven-settings-action@v2.8.0
-      - name: Package with Mavwn
+          server-id: github
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
+
+      - name: Package with Maven
         run: mvn package --no-transfer-progress
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and Publish latest Docker image
         uses: VaultVulp/gp-docker-action@1.6.0
         with:
-          dockerfile: ./image/Dockerfile
-          github-token: ${{ secrets.GITHUB_TOKEN }}
           image-name: uwithme-bot
-          image-tag: latest
-          custom-args: --platform=linux/arm64,linux/amd64
+          image-platform: linux/amd64,linux/arm64
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          custom-args: --provenance=false

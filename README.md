@@ -10,15 +10,17 @@ To develop the application, you will need:
 - [Maven](https://maven.apache.org/)
 - [Docker](https://www.docker.com/)
 
+The `uwithme-api` dependency is resolved from GitHub Packages, so add a `github` server with a GitHub token that can read packages to your Maven `settings.xml`.
+
 ## Running the application locally
 
 To run this application, follow these steps:
 
 1. Download the [Docker files](https://github.com/HappyMary16/uwithme-docker-files).
-2. Start them using:
+2. Start their development configuration using:
 
 ```shell
-docker compose up -d
+docker compose -f docker-compose.dev.yml up -d
 ```
 
 3. Download the [University With Me Server](https://github.com/HappyMary16/uwithme-server).
@@ -47,9 +49,11 @@ npm start
 mvn spring-boot:run
 ```
 
+The bot links Telegram accounts through the client's `/bot-auth` page, served by Caddy at [http://localhost:4181](http://localhost:4181).
+
 Then you can [Log in to Telegram Testing Environment](https://core.telegram.org/bots/webapps#testing-web-apps) and speak to [@UniversityWithMe_bot](https://t.me/UniversityWithMe_bot)
 
 ## Copyright
 
-Released under the GNU General Public License v2.0.
-See the [LICENSE](https://github.com/Misha999777/U-With-Me-Bot/blob/master/LICENSE) file.
+Released under the MIT License.
+See the [LICENSE](https://github.com/Misha999777/uwithme-bot/blob/master/LICENSE) file.

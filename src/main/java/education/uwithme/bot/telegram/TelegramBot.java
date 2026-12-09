@@ -31,10 +31,13 @@ import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMa
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
-import java.time.Period;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalAdjuster;
+import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
@@ -357,8 +360,9 @@ public class TelegramBot extends TelegramLongPollingBot {
         String dateStr = firstWeekStart != null ? firstWeekStart : now.format(formatter);
         LocalDate date = LocalDate.parse(dateStr, formatter);
 
-        int weeks = Period.between(date, now).getDays() / 7;
-        return weeks % 2 == 0 ? 1L : 2L;
+        TemporalAdjuster toMonday = TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY);
+        long weeks = ChronoUnit.WEEKS.between(date.with(toMonday), now.with(toMonday));
+        return Math.floorMod(weeks, 2) == 0 ? 1L : 2L;
     }
 
     private Integer executeSilent(SendMessage method) {
